@@ -53,6 +53,140 @@ Nhằm thúc đẩy cộng đồng Maker, kỹ sư IoT và lập trình viên AI
 
 ---
 
+## 📁 Cấu Trúc Thư Mục Dự Án (Project Structure)
+
+Dự án được tổ chức theo cấu trúc module rõ ràng, tối ưu cho việc mở rộng và bảo trì:
+
+```
+xiaozhi-esp32/
+├── docs/                        # 📚 Toàn bộ tài liệu kỹ thuật chuyên sâu bằng Tiếng Việt
+│   ├── blufi.md                 # Hướng dẫn cấu hình WiFi qua Bluetooth (BluFi)
+│   ├── code_style.md            # Quy chuẩn viết mã nguồn Clang-format
+│   ├── custom-board.md          # Hướng dẫn tạo bo mạch phần cứng tùy chỉnh
+│   ├── mcp-protocol.md          # Đặc tả chi tiết luồng giao thức MCP (JSON-RPC 2.0)
+│   ├── mcp-usage.md             # Hướng dẫn lập trình điều khiển IoT qua MCP
+│   ├── mqtt-udp.md              # Giao thức truyền thông kết hợp MQTT + UDP
+│   └── websocket.md             # Giao thức truyền thông WebSocket chi tiết
+│
+├── main/                        # 💻 Toàn bộ mã nguồn C++ chính của firmware ESP32
+│   ├── main.cc                  # Điểm khởi chạy chương trình (hàm app_main)
+│   ├── application.cc / .h      # Quản lý vòng đời ứng dụng, kết nối và luồng âm thanh
+│   ├── device_state.h           # Định nghĩa các trạng thái hoạt động của thiết bị
+│   ├── mcp_server.cc / .h       # Máy chủ MCP trên thiết bị, đăng ký & thực thi công cụ IoT
+│   ├── ota.cc / .h              # Trình quản lý nâng cấp firmware từ xa (OTA)
+│   ├── settings.cc / .h         # Đọc/ghi cấu hình lưu trữ trong bộ nhớ NVS Flash
+│   ├── system_info.cc / .h      # Đọc thông số pin, điện áp, xung nhịp, dung lượng RAM
+│   │
+│   ├── boards/                  # 🔌 Driver và cấu hình cho hơn 70+ loại bo mạch phần cứng
+│   │   ├── common/              # Các component dùng chung (nút bấm, núm xoay, quản lý pin)
+│   │   ├── bread-compact-wifi/  # Cấu hình bo mạch mẫu cắm breadboard tự làm (DIY)
+│   │   ├── esp-box-3/           # Bo mạch Espressif ESP32-S3-BOX-3
+│   │   ├── m5stack-cores3/      # Bo mạch M5Stack CoreS3
+│   │   ├── waveshare/           # Các dòng bo mạch của Waveshare
+│   │   └── ...                  # Rất nhiều cấu hình bo mạch thương mại khác
+│   │
+│   ├── codecs/                  # 🔊 Driver điều khiển các chip âm thanh (Audio Codec)
+│   │   ├── es8311_audio_codec.h # Codec ES8311 (phổ biến nhất)
+│   │   ├── es8388_audio_codec.h # Codec ES8388 (2 kênh Audio DAC/ADC)
+│   │   ├── no_audio_codec.h     # Giao tiếp I2S trực tiếp (MAX98357A + INMP441)
+│   │   └── box_audio_codec.h    # Cụm mic array ES7210 trên bo ESP-Box
+│   │
+│   ├── display/                 # 🖥️ Hệ thống điều khiển màn hình và giao diện
+│   │   ├── lcd_display.cc / .h  # Driver màn hình LCD SPI (ST7789, ILI9341...)
+│   │   ├── oled_display.cc / .h # Driver màn hình OLED I2C (SSD1306)
+│   │   ├── emote_display.cc     # Xử lý hiển thị biểu cảm cảm xúc (Emotes)
+│   │   └── lvgl_display/        # Thư viện đồ họa LVGL & xử lý giải mã ảnh GIF/Emoji
+│   │
+│   ├── led/                     # 💡 Điều khiển đèn LED trạng thái & LED RGB WS2812
+│   └── protocols/               # 📡 Hiện thực giao thức mạng WebSocket / MQTT
+│
+├── partitions/                  # 🗂️ Bảng phân vùng bộ nhớ Flash (Partition Tables)
+│   └── v2/                      # Bảng phân vùng thế hệ 2 (4MB, 8MB, 16MB, 32MB có phân vùng Assets)
+│
+├── scripts/                     # 🛠️ Bộ công cụ Python hỗ trợ phát triển & đóng gói
+│   ├── release.py               # Script tự động biên dịch và đóng gói firmware theo từng bo mạch
+│   ├── spiffs_assets/           # Công cụ đóng gói phân vùng tài nguyên assets.bin (font, emoji)
+│   ├── p3_tools/                # Công cụ chuyển đổi & phát âm thanh định dạng P3 (Opus)
+│   ├── ogg_converter/           # Chuyển đổi hàng loạt âm thanh OGG
+│   ├── Image_Converter/         # Chuyển đổi hình ảnh giao diện sang mã C cho LVGL
+│   └── acoustic_check/          # Công cụ GUI phân tích sóng âm thu từ mic qua UDP
+│
+├── sdkconfig.defaults*          # ⚙️ File cấu hình SDK mặc định cho các dòng chip ESP32/S3/C3/P4
+├── CMakeLists.txt               # Cấu hình biên dịch CMake của toàn dự án
+└── README.md                    # Tài liệu hướng dẫn sử dụng tiếng Việt
+```
+
+---
+
+## 💡 Giải Thích Chi Tiết Cách Dùng & Tùy Biến
+
+### 1. Cách Chọn và Sử Dụng Bo Mạch Có Sẵn
+Nếu bạn đang sử dụng một trong 70+ bo mạch phần cứng có sẵn (ví dụ bo mạch cắm Breadboard DIY hoặc ESP32-S3 Box):
+1. Chạy lệnh: `idf.py menuconfig`
+2. Tìm đến mục: `Xiaozhi Assistant -> Board Type`
+3. Chọn mẫu bo mạch tương ứng với phần cứng của bạn (ví dụ: `Bread Compact WiFi` hoặc `Espressif ESP32-S3-BOX3`).
+4. Lưu cấu hình (`S`) và thoát (`Q`), sau đó gõ `idf.py build flash monitor` để nạp.
+
+---
+
+### 2. Cách Tạo Bo Mạch Tùy Chỉnh (Custom Board)
+Khi bạn tự thiết kế mạch PCB riêng có sơ đồ chân khác:
+1. Tạo thư mục mới tại `main/boards/my-board/`.
+2. Tạo 3 tệp cơ bản:
+   - `config.h`: Khai báo chân GPIO cho I2S âm thanh, chân SPI màn hình, chân nút bấm, v.v.
+   - `my_board.cc`: Kế thừa lớp `WifiBoard`, khởi tạo codec âm thanh và màn hình qua `DECLARE_BOARD(MyBoard)`.
+   - `config.json`: Khai báo loại chip mục tiêu (`esp32s3`), kích thước Flash và bảng phân vùng.
+3. Đăng ký bo mạch vào `main/Kconfig.projbuild` và `main/CMakeLists.txt`.  
+👉 *Xem hướng dẫn chi tiết từng bước tại [docs/custom-board.md](docs/custom-board.md).*
+
+---
+
+### 3. Cách Thêm Lệnh Điều Khiển Ngoại Vi IoT Qua MCP
+Bạn muốn AI ra lệnh bật/tắt rơ le, điều khiển đèn LED RGB, xoay góc Servo hoặc đọc cảm biến:
+Mở file mã nguồn của bo mạch (ví dụ `my_board.cc`), trong hàm `InitializeTools()` thêm đoạn mã:
+
+```cpp
+void InitializeTools() {
+    auto& mcp = McpServer::GetInstance();
+
+    // Đăng ký lệnh bật/tắt thiết bị để AI tự động gọi khi người dùng yêu cầu:
+    mcp.AddTool("self.relay.set_power",
+        "Bật hoặc tắt nguồn thiết bị rơ-le",
+        PropertyList({
+            Property("power", kPropertyTypeBoolean, "Trạng thái bật (true) hoặc tắt (false)")
+        }),
+        [this](const PropertyList& params) -> ReturnValue {
+            bool power = params["power"].value<bool>();
+            gpio_set_level(RELAY_GPIO_PIN, power ? 1 : 0);
+            return true; // Trả về kết quả thành công cho AI
+        });
+}
+```
+👉 *Xem hướng dẫn chi tiết về MCP tại [docs/mcp-usage.md](docs/mcp-usage.md).*
+
+---
+
+### 4. Cách Tùy Chỉnh Phông Chữ Tiếng Việt, Biểu Cảm (Emoji) & Âm Thanh
+- **Phông chữ hiển thị**: Dự án hỗ trợ phông chữ nén hiển thị tiếng Việt mượt mà trên LVGL.
+- **Tạo phân vùng Assets mới**: Sử dụng script Python trong thư mục `scripts/spiffs_assets/`:
+  ```bash
+  cd scripts/spiffs_assets
+  python build.py --text_font ../../components/xiaozhi-fonts/build/font_puhui_common_20_4.bin --emoji_collection ../../components/xiaozhi-fonts/build/emojis_64/
+  ```
+  Lệnh trên sẽ xuất ra tệp `assets.bin` để nạp vào địa chỉ `0x800000` của bộ nhớ Flash.
+
+---
+
+### 5. Cách Biên Dịch & Đóng Gói Tự Động Bằng `release.py`
+Dự án tích hợp sẵn script Python đóng gói firmware tự động chuyên nghiệp:
+```bash
+# Đóng gói firmware tự động cho một bo mạch cụ thể:
+python scripts/release.py bread-compact-wifi
+```
+Script sẽ tự động đọc cấu hình trong `config.json`, biên dịch mã nguồn và đóng gói trọn bộ file `.bin` hoàn chỉnh vào thư mục `dist/` sẵn sàng để phân phối.
+
+---
+
 ## 🛠️ Danh Sách Linh Kiện & Mua Hàng Tại CHIPXA
 
 Để tự tay lắp ráp hoặc phát triển một trợ lý XiaoZhi AI, bạn cần chuẩn bị các thành phần phần cứng cơ bản sau:
