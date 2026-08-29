@@ -53,6 +53,46 @@ Nhằm thúc đẩy cộng đồng Maker, kỹ sư IoT và lập trình viên AI
 
 ---
 
+## 📸 Bộ Sưu Tập Phần Cứng Hỗ Trợ (Hardware Gallery)
+
+XiaoZhi AI hỗ trợ hơn 70+ thiết kế phần cứng từ các mẫu tự làm (DIY trên Breadboard) đến các bo mạch thương mại và robot hoàn thiện:
+
+### 🌟 1. Các Mẫu Phần Cứng Thế Hệ V1 (Hardware Version 1)
+
+<div align="center">
+  <img src="docs/v1/wiring2.jpg" alt="Mô hình Breadboard V1" width="700" />
+  <p><em>Sơ đồ nối dây tự làm trợ lý XiaoZhi AI trên Breadboard (Thế hệ V1)</em></p>
+</div>
+
+| Bo Mạch LiChuang S3 | Espressif ESP32-S3-BOX3 | M5Stack CoreS3 | M5Stack AtomS3R |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/v1/lichuang-s3.jpg" width="180" /> | <img src="docs/v1/espbox3.jpg" width="180" /> | <img src="docs/v1/m5cores3.jpg" width="180" /> | <img src="docs/v1/atoms3r.jpg" width="180" /> |
+| **MagiClick 2.4** | **Waveshare Touch AMOLED** | **LILYGO T-Circle-S3** | **XiaGe Mini C3** |
+| <img src="docs/v1/magiclick.jpg" width="180" /> | <img src="docs/v1/waveshare.jpg" width="180" /> | <img src="docs/v1/lilygo-t-circle-s3.jpg" width="180" /> | <img src="docs/v1/xmini-c3.jpg" width="180" /> |
+| **Dây Chuyền AI CuiCan** | **Movecall Moji S3** | **WMnologo XingZhi 1.54** | **WMnologo XingZhi 0.96** |
+| <img src="docs/v1/movecall-cuican-esp32s3.jpg" width="180" /> | <img src="docs/v1/movecall-moji-esp32s3.jpg" width="180" /> | <img src="docs/v1/wmnologo_xingzhi_1.54.jpg" width="180" /> | <img src="docs/v1/wmnologo_xingzhi_0.96.jpg" width="180" /> |
+| **SenseCAP Watcher** | **Chó Robot ESP-HI** | **Robot ESP SparkBot** | **Robot Otto & ElectronBot** |
+| <img src="docs/v1/sensecap_watcher.jpg" width="180" /> | <img src="docs/v1/esp-hi.jpg" width="180" /> | <img src="docs/v1/esp-sparkbot.jpg" width="180" /> | <img src="docs/v1/electron-bot.png" width="180" /> |
+
+---
+
+### 🏛️ 2. Các Mẫu Phần Cứng Thế Hệ V0 (Hardware Version 0)
+
+<div align="center">
+  <img src="docs/v0/wiring.jpg" alt="Mô hình nối dây Breadboard V0" width="700" />
+  <p><em>Sơ đồ nối dây thử nghiệm nguyên bản (Thế hệ V0)</em></p>
+</div>
+
+| ESP32 Breadboard V0 | LiChuang ESP32-S3 V0 | ESP32-S3-BOX3 V0 |
+|:---:|:---:|:---:|
+| <img src="docs/v0/ESP32-BreadBoard.jpg" width="230" /> | <img src="docs/v0/lichuang-s3.jpg" width="230" /> | <img src="docs/v0/esp32s3-box3.jpg" width="230" /> |
+| **M5Stack CoreS3 V0** | **AtomS3R + Echo Base** | **AtomMatrix + Echo Base** |
+| <img src="docs/v0/m5stack-cores3.jpg" width="230" /> | <img src="docs/v0/atoms3r-echo-base.jpg" width="230" /> | <img src="docs/v0/AtomMatrix-echo-base.jpg" width="230" /> |
+| **MagiClick 2.4 V0** | **Waveshare Touch AMOLED 1.8** | **Sơ Đồ Đấu Nối DIY** |
+| <img src="docs/v0/magiclick-2p4.jpg" width="230" /> | <img src="docs/v0/waveshare-esp32-s3-touch-amoled-1.8.jpg" width="230" /> | <img src="docs/v0/wiring.jpg" width="230" /> |
+
+---
+
 ## 📁 Cấu Trúc Thư Mục Dự Án (Project Structure)
 
 Dự án được tổ chức theo cấu trúc module rõ ràng, tối ưu cho việc mở rộng và bảo trì:
@@ -60,6 +100,8 @@ Dự án được tổ chức theo cấu trúc module rõ ràng, tối ưu cho v
 ```
 xiaozhi-esp32/
 ├── docs/                        # 📚 Toàn bộ tài liệu kỹ thuật chuyên sâu bằng Tiếng Việt
+│   ├── v0/                      # Hình ảnh tư liệu phần cứng thế hệ V0
+│   ├── v1/                      # Hình ảnh tư liệu phần cứng thế hệ V1
 │   ├── blufi.md                 # Hướng dẫn cấu hình WiFi qua Bluetooth (BluFi)
 │   ├── code_style.md            # Quy chuẩn viết mã nguồn Clang-format
 │   ├── custom-board.md          # Hướng dẫn tạo bo mạch phần cứng tùy chỉnh
@@ -203,11 +245,6 @@ Script sẽ tự động đọc cấu hình trong `config.json`, biên dịch m�
 > [!TIP]
 > 🛒 **Đặt mua linh kiện, Module và Trọn bộ Kit XiaoZhi AI chính hãng:**  
 > Quý khách hàng và các bạn lập trình viên có thể truy cập website **[https://chipxa.vn](https://chipxa.vn)** hoặc liên hệ Hotline kỹ thuật **0929.000.082** để được tư vấn chọn linh kiện chuẩn, tương thích 100% và nhận tài liệu hướng dẫn đấu nối chi tiết.
-
-<div align="center">
-  <img src="docs/v1/wiring2.jpg" alt="Sơ đồ mạch mẫu lắp ráp trên Breadboard" width="600" />
-  <p><em>Mô hình lắp ráp thử nghiệm trợ lý XiaoZhi AI trên Breadboard</em></p>
-</div>
 
 ---
 
