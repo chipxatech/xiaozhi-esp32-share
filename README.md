@@ -7,6 +7,20 @@
 [![Support Email](https://img.shields.io/badge/Email-opensource%40chipxa.vn-green.svg)](mailto:opensource@chipxa.vn)
 [![Hotline](https://img.shields.io/badge/Hotline-0929.000.082-red.svg)](tel:0929000082)
 
+<p align="center">
+  <a href="https://github.com/chipxatech/xiaozhi-esp32-share/archive/refs/heads/main.zip">
+    <img src="https://img.shields.io/badge/⚡_TẢI_VỀ_DỰ_ÁN_NHANH_(ZIP)-DOWNLOAD_NOW-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Tải Về Dự Án Nhanh (ZIP)" height="42">
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://chipxa.vn">
+    <img src="https://img.shields.io/badge/🛒_MUA_LINH_KIỆN_VẬT_TƯ-CHIPXA.VN-007EC6?style=for-the-badge&logo=shopping-cart&logoColor=white" alt="Mua Linh Kiện Tại Chipxa.vn" height="42">
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://www.facebook.com/groups/1050735621215972">
+    <img src="https://img.shields.io/badge/👥_NHÓM_FACEBOOK-HỖ_TRỢ_KỸ_THUẬT-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Nhóm Facebook Hỗ Trợ Kỹ Thuật" height="42">
+  </a>
+</p>
+
 ---
 
 ## 📖 Giới thiệu Dự án
@@ -63,7 +77,26 @@ Nhằm thúc đẩy cộng đồng Maker, kỹ sư IoT và lập trình viên AI
 
 ---
 
-## 🚀 Hướng Dẫn Nạp Firmware & Cài Đặt (Chi Tiết Từ A - Z)
+## 🚀 Hướng Dẫn Tải Về, Nạp Firmware & Cài Đặt (A - Z)
+
+### 📥 1. Tải Nhanh Mã Nguồn Dự Án (Quick Download)
+
+Bạn có thể tải toàn bộ mã nguồn, cấu hình và tài liệu của dự án về máy tính chỉ với 1 cú nhấp chuột:
+
+<div align="center">
+  <a href="https://github.com/chipxatech/xiaozhi-esp32-share/archive/refs/heads/main.zip">
+    <img src="https://img.shields.io/badge/👉_BẤM_VÀO_ĐÂY_ĐỂ_TẢI_DỰ_ÁN_(.ZIP)-CLICK_TO_DOWNLOAD-2ea44f?style=for-the-badge&logo=icloud&logoColor=white" alt="Download Project ZIP" height="45" />
+  </a>
+  <p><em>(Tải file ZIP trực tiếp về máy tính - Không cần cài đặt Git)</em></p>
+</div>
+
+Hoặc tải qua Git Command Line:
+```bash
+git clone https://github.com/chipxatech/xiaozhi-esp32-share.git
+cd xiaozhi-esp32-share
+```
+
+---
 
 ### Cách 1: Nạp Firmware Trực Tiếp (Dành Cho Người Mới - Không Cần Cài Môi Trường Code)
 
@@ -94,8 +127,8 @@ Dành cho các bạn muốn trải nghiệm nhanh thiết bị mà không cần 
 
 #### 2. Tải Mã Nguồn & Submodules
 ```bash
-git clone https://github.com/78/xiaozhi-esp32.git
-cd xiaozhi-esp32
+git clone https://github.com/chipxatech/xiaozhi-esp32-share.git
+cd xiaozhi-esp32-share
 ```
 
 #### 3. Thiết lập Chip Mục tiêu
