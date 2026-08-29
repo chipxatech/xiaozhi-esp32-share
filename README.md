@@ -2,7 +2,7 @@
 ### Dự Án Nguồn Mở Chia Sẻ & Việt Hóa Toàn Diện Bởi CÔNG TY TNHH CÔNG NGHỆ CHIPXA
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Chipxa Website](https://img.shields.io/badge/Website-chipxa.vn-blue.svg)](https://chipxa.vn)
+[![Chipxa Store](https://img.shields.io/badge/Gian%20H%C3%A0ng-chipxa.com%2Fsan--pham-007EC6.svg)](https://chipxa.com/san-pham)
 [![Facebook Group](https://img.shields.io/badge/Facebook%20Group-C%E1%BB%99ng%20%C4%90%E1%BB%93ng%20Ph%E1%BA%A7n%20C%E1%BB%A9ng%20M%C3%A3%20Ngu%E1%BB%93n%20M%E1%BB%9F%20VN-1877F2.svg)](https://www.facebook.com/groups/1050735621215972)
 [![Support Email](https://img.shields.io/badge/Email-opensource%40chipxa.vn-green.svg)](mailto:opensource@chipxa.vn)
 [![Hotline](https://img.shields.io/badge/Hotline-0929.000.082-red.svg)](tel:0929000082)
@@ -12,8 +12,8 @@
     <img src="https://img.shields.io/badge/⚡_TẢI_VỀ_DỰ_ÁN_NHANH_(ZIP)-DOWNLOAD_NOW-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Tải Về Dự Án Nhanh (ZIP)" height="42">
   </a>
   &nbsp;&nbsp;
-  <a href="https://chipxa.vn">
-    <img src="https://img.shields.io/badge/🛒_MUA_LINH_KIỆN_VẬT_TƯ-CHIPXA.VN-007EC6?style=for-the-badge&logo=shopping-cart&logoColor=white" alt="Mua Linh Kiện Tại Chipxa.vn" height="42">
+  <a href="https://chipxa.com/san-pham">
+    <img src="https://img.shields.io/badge/🛒_GIAN_HÀNG_LINH_KIỆN_VẬT_TƯ-CHIPXA.COM-007EC6?style=for-the-badge&logo=shopping-cart&logoColor=white" alt="Gian Hàng Linh Kiện & Vật Tư Chipxa.com" height="42">
   </a>
   &nbsp;&nbsp;
   <a href="https://www.facebook.com/groups/1050735621215972">
@@ -229,22 +229,24 @@ Script sẽ tự động đọc cấu hình trong `config.json`, biên dịch m�
 
 ---
 
-## 🛠️ Danh Sách Linh Kiện & Mua Hàng Tại CHIPXA
+## 🛠️ Danh Sách Linh Kiện, Dụng Cụ & Mua Hàng Tại CHIPXA STORE
 
 Để tự tay lắp ráp hoặc phát triển một trợ lý XiaoZhi AI, bạn cần chuẩn bị các thành phần phần cứng cơ bản sau:
 
-| STT | Thành Phần Linh Kiện | Gợi Ý Model Phổ Biến | Chức Năng |
+| STT | Thành Phần Linh Kiện / Vật Tư | Gợi Ý Sản Phẩm Phổ Biến | Chức Năng & Ứng Dụng |
 |:---:|:---|:---|:---|
-| 1 | **Bo mạch Vi điều khiển** | ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM) | Bộ xử lý trung tâm, xử lý âm thanh & kết nối |
+| 1 | **Bo mạch Vi điều khiển** | ESP32-S3 N16R8 / ESP32-WROOM-32E | Bộ xử lý trung tâm, xử lý âm thanh AI & kết nối WiFi |
 | 2 | **Mạch Giải mã Âm thanh (Audio Codec)** | ES8311, MAX98357A (DAC) + INMP441 (Mic I2S) | Thu âm mic và phát âm thanh chất lượng cao |
 | 3 | **Microphone** | INMP441 / ICS-43434 / Mic màng tích hợp | Thu giọng nói người dùng độ nhạy cao |
 | 4 | **Loa (Speaker)** | Loa 4Ω 3W hoặc 8Ω 2W (khoang âm thanh kín) | Phát giọng nói của trợ lý ảo AI |
 | 5 | **Màn hình hiển thị (Display)** | LCD ST7789 (1.54 inch / 2.0 inch / 2.4 inch SPI) | Hiển thị biểu cảm cảm xúc và phụ đề trò chuyện |
 | 6 | **Nguồn & Pin** | Pin Li-ion 3.7V 18650/Lipo + Mạch sạc TP4056 / AXP2101 | Cấp nguồn cho thiết bị hoạt động di động |
+| 7 | **Vật Tư Tiêu Hao & Hàn Mạch** | Thiếc hàn không chì 0.8mm, Kem thiếc SMT, Nhựa thông Flux | Gia công, hàn nối linh kiện chắc chắn, chống nhiễu |
+| 8 | **Thiết Bị & Module Mở Rộng** | Chipxa AI Module Pro, Smart Cam, Smart Node | Mở rộng thị giác máy tính AI và điều khiển IoT |
 
 > [!TIP]
-> 🛒 **Đặt mua linh kiện, Module và Trọn bộ Kit XiaoZhi AI chính hãng:**  
-> Quý khách hàng và các bạn lập trình viên có thể truy cập website **[https://chipxa.vn](https://chipxa.vn)** hoặc liên hệ Hotline kỹ thuật **0929.000.082** để được tư vấn chọn linh kiện chuẩn, tương thích 100% và nhận tài liệu hướng dẫn đấu nối chi tiết.
+> 🛒 **Đặt mua linh kiện, Module, Dụng cụ thiết bị và Vật tư tiêu hao chính hãng tại Gian Hàng CHIPXA:**  
+> Quý khách hàng và các bạn lập trình viên có thể truy cập gian hàng trực tuyến **[https://chipxa.com/san-pham](https://chipxa.com/san-pham)** hoặc liên hệ Hotline kỹ thuật **0929.000.082** để được tư vấn chọn linh kiện chuẩn, tương thích 100% và nhận tài liệu hướng dẫn đấu nối chi tiết.
 
 ---
 
@@ -458,7 +460,8 @@ Nhằm giúp các bạn xử lý nhanh các trục trặc trong quá trình th�
 - 🏢 **Đơn vị phát triển & chia sẻ**: **CÔNG TY TNHH CÔNG NGHỆ CHIPXA**
 - ☎️ **Hotline / Zalo Hỗ trợ Kỹ thuật**: **0929 000 082**
 - ✉️ **Email Hỗ trợ Mã Nguồn Mở**: [opensource@chipxa.vn](mailto:opensource@chipxa.vn)
-- 🌐 **Website Mua Linh Kiện & Sản Phẩm Vật Tư Dự Án**: [https://chipxa.vn](https://chipxa.vn)
+- 🛒 **Gian Hàng Trực Tuyến Linh Kiện & Vật Tư Dự Án**: [https://chipxa.com/san-pham](https://chipxa.com/san-pham)
+- 🌐 **Website Công Ty**: [https://chipxa.com](https://chipxa.com) / [https://chipxa.vn](https://chipxa.vn)
 - 👥 **Nhóm Facebook Cộng Đồng Phần Cứng Mã Nguồn Mở Việt Nam**:  
   👉 [https://www.facebook.com/groups/1050735621215972](https://www.facebook.com/groups/1050735621215972)  
   *(Tham gia nhóm để cùng giao lưu, chia sẻ kinh nghiệm, nhận hỗ trợ kỹ thuật trực tiếp từ đội ngũ CHIPXA và các thành viên cộng đồng!)*
