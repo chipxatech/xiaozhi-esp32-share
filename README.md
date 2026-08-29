@@ -1,0 +1,269 @@
+# XiaoZhi AI ESP32 - Trợ Lý AI Giọng Nói Thông Minh
+### Dự Án Nguồn Mở Chia Sẻ & Việt Hóa Toàn Diện Bởi CÔNG TY TNHH CÔNG NGHỆ CHIPXA
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Chipxa Website](https://img.shields.io/badge/Website-chipxa.vn-blue.svg)](https://chipxa.vn)
+[![Facebook Group](https://img.shields.io/badge/Facebook%20Group-C%E1%BB%99ng%20%C4%90%E1%BB%93ng%20Ph%E1%BA%A7n%20C%E1%BB%A9ng%20M%C3%A3%20Ngu%E1%BB%93n%20M%E1%BB%9F%20VN-1877F2.svg)](https://www.facebook.com/groups/1050735621215972)
+[![Support Email](https://img.shields.io/badge/Email-opensource%40chipxa.vn-green.svg)](mailto:opensource@chipxa.vn)
+[![Hotline](https://img.shields.io/badge/Hotline-0929.000.082-red.svg)](tel:0929000082)
+
+---
+
+## 📖 Giới thiệu Dự án
+
+Nhằm thúc đẩy cộng đồng Maker, kỹ sư IoT và lập trình viên AI tại Việt Nam tiếp cận dễ dàng hơn với các công nghệ phần cứng trí tuệ nhân tạo tiên tiến, **CÔNG TY TNHH CÔNG NGHỆ CHIPXA** trân trọng chia sẻ và phát triển bản tài liệu hướng dẫn Việt hóa toàn diện cho dự án **XiaoZhi AI ESP32** (Tiểu Trí AI).
+
+**XiaoZhi AI** là một dự án phần cứng AI mã nguồn mở cho phép biến vi điều khiển ESP32 thành một trợ lý ảo giọng nói hai chiều thông minh:
+- Tương tác giọng nói thời gian thực với các mô hình ngôn ngữ lớn (LLM) hàng đầu thế giới như **DeepSeek**, **Qwen**, **ChatGPT (OpenAI)**, **Claude**, v.v.
+- Tích hợp giao thức **MCP (Model Context Protocol)** cho phép AI không chỉ trò chuyện mà còn trực tiếp điều khiển các thiết bị ngoại vi, thiết bị nhà thông minh (Smart Home), robot, máy tính và tự động hóa tác vụ phần cứng.
+
+<p align="center">
+  <img src="docs/mcp-based-graph.jpg" alt="Hệ sinh thái điều khiển qua MCP" width="500">
+</p>
+
+---
+
+## 🌟 Tính Năng Nổi Bật
+
+- 🎙️ **Tương tác Giọng nói Thời gian thực (Real-time Full-duplex Audio)**: Độ trễ phản hồi cực thấp nhờ kiến trúc luồng kết hợp Streaming ASR (Nhận diện giọng nói) + LLM (Xử lý ngôn ngữ lớn) + TTS (Chuyển văn bản thành giọng nói) cùng chuẩn nén âm thanh OPUS chất lượng cao.
+- ⚡ **Đánh thức Giọng nói Ngoại tuyến (Offline Wake Word)**: Tích hợp thư viện [ESP-SR](https://github.com/espressif/esp-sr), nhận diện từ khóa đánh thức ngay trên chip mà không cần kết nối mạng.
+- 👤 **Nhận diện Người nói (Speaker Recognition)**: Tự động phân biệt và nhận diện giọng nói của từng thành viên trong gia đình qua [3D-Speaker](https://github.com/modelscope/3D-Speaker).
+- 🌐 **Kết nối Mạng Đa dạng**: Hỗ trợ kết nối qua **Wi-Fi** (2.4GHz) hoặc Module **4G LTE Cat.1** (ML307) giúp thiết bị hoạt động linh hoạt ngoài trời hoặc khi mất điện.
+- 📡 **Hai Giao thức Truyền thông Hiện đại**: Tùy chọn chạy qua [WebSocket](docs/websocket.md) chuẩn hóa hoặc [MQTT + UDP](docs/mqtt-udp.md) tối ưu hóa độ trễ âm thanh.
+- 🤖 **Điều khiển Phần cứng qua MCP (Model Context Protocol)**:
+  - **MCP Phía Thiết bị**: AI có thể tự động bật/tắt đèn, xoay góc servo robot, chỉnh âm lượng loa, đổi độ sáng màn hình, đọc cảm biến GPIO.
+  - **MCP Phía Đám mây**: Tra cứu dữ liệu thời tiết, tìm kiếm tri thức chuyên sâu, gửi nhận email, tương tác phần mềm máy tính.
+- 🖥️ **Màn hình Hiển thị Sinh động**: Hỗ trợ nhiều loại màn hình LCD/OLED (ST7789, ILI9341, v.v.), hiển thị bộ biểu cảm cảm xúc (Emojis), phụ đề tiếng Việt và hình nền tùy biến.
+- 🔋 **Quản lý Nguồn điện Thông minh**: Hiển thị dung lượng pin, tự động chuyển sang chế độ ngủ tiết kiệm điện (Light Sleep/Deep Sleep).
+- 🚀 **Hỗ trợ Đa Nền tảng Chip**: Tối ưu hóa cho ESP32-S3, ESP32-C3, ESP32-C6 và dòng chip hiệu năng cao ESP32-P4.
+
+---
+
+## 🛠️ Danh Sách Linh Kiện & Mua Hàng Tại CHIPXA
+
+Để tự tay lắp ráp hoặc phát triển một trợ lý XiaoZhi AI, bạn cần chuẩn bị các thành phần phần cứng cơ bản sau:
+
+| STT | Thành Phần Linh Kiện | Gợi Ý Model Phổ Biến | Chức Năng |
+|:---:|:---|:---|:---|
+| 1 | **Bo mạch Vi điều khiển** | ESP32-S3 N16R8 (16MB Flash, 8MB PSRAM) | Bộ xử lý trung tâm, xử lý âm thanh & kết nối |
+| 2 | **Mạch Giải mã Âm thanh (Audio Codec)** | ES8311, MAX98357A (DAC) + INMP441 (Mic I2S) | Thu âm mic và phát âm thanh chất lượng cao |
+| 3 | **Microphone** | INMP441 / ICS-43434 / Mic màng tích hợp | Thu giọng nói người dùng độ nhạy cao |
+| 4 | **Loa (Speaker)** | Loa 4Ω 3W hoặc 8Ω 2W (khoang âm thanh kín) | Phát giọng nói của trợ lý ảo AI |
+| 5 | **Màn hình hiển thị (Display)** | LCD ST7789 (1.54 inch / 2.0 inch / 2.4 inch SPI) | Hiển thị biểu cảm cảm xúc và phụ đề trò chuyện |
+| 6 | **Nguồn & Pin** | Pin Li-ion 3.7V 18650/Lipo + Mạch sạc TP4056 / AXP2101 | Cấp nguồn cho thiết bị hoạt động di động |
+
+> [!TIP]
+> 🛒 **Đặt mua linh kiện, Module và Trọn bộ Kit XiaoZhi AI chính hãng:**  
+> Quý khách hàng và các bạn lập trình viên có thể truy cập website **[https://chipxa.vn](https://chipxa.vn)** hoặc liên hệ Hotline kỹ thuật **0929.000.082** để được tư vấn chọn linh kiện chuẩn, tương thích 100% và nhận tài liệu hướng dẫn đấu nối chi tiết.
+
+<div align="center">
+  <img src="docs/v1/wiring2.jpg" alt="Sơ đồ mạch mẫu lắp ráp trên Breadboard" width="600" />
+  <p><em>Mô hình lắp ráp thử nghiệm trợ lý XiaoZhi AI trên Breadboard</em></p>
+</div>
+
+---
+
+## 🚀 Hướng Dẫn Nạp Firmware & Cài Đặt (Chi Tiết Từ A - Z)
+
+### Cách 1: Nạp Firmware Trực Tiếp (Dành Cho Người Mới - Không Cần Cài Môi Trường Code)
+
+Dành cho các bạn muốn trải nghiệm nhanh thiết bị mà không cần cài đặt môi trường lập trình phức tạp:
+
+1. **Chuẩn bị file Firmware**: Tải các file `.bin` đã được biên dịch sẵn phù hợp với loại bo mạch của bạn.
+2. **Cài đặt Driver nạp**: Đảm bảo máy tính đã cài đặt driver cổng COM (CH340, CP2102 hoặc ESP USB JTAG).
+3. **Sử dụng công cụ nạp**:
+   - Sử dụng phần mềm **Espressif Flash Download Tool** (trên Windows).
+   - Chọn chip tương ứng (ví dụ: `ESP32-S3`), chế độ `develop`.
+4. **Điền địa chỉ nạp Flash (Dành cho bảng phân vùng v2)**:
+   - `bootloader.bin` -> Địa chỉ `0x0`
+   - `partition-table.bin` -> Địa chỉ `0x8000`
+   - `ota_data_initial.bin` -> Địa chỉ `0xd000`
+   - `xiaozhi.bin` (Firmware chính) -> Địa chỉ `0x20000`
+   - `assets.bin` (Tài nguyên phông chữ, emoji) -> Địa chỉ `0x800000` (đối với Flash 16MB)
+5. **Tiến hành Nạp**: Nhấn nút **START**, giữ nút **BOOT** trên mạch rồi bấm nhả nút **RST** để ESP32 vào chế độ nạp (Bootloader mode).
+
+---
+
+### Cách 2: Tự Biên Dịch Từ Mã Nguồn (Dành Cho Lập Trình Viên)
+
+#### 1. Chuẩn bị Môi trường Phát triển
+- Cài đặt **Visual Studio Code** hoặc **Cursor**.
+- Cài đặt extension **ESP-IDF** (phiên bản SDK khuyến nghị: **ESP-IDF v5.4** trở lên).
+- Đảm bảo máy tính đã cài **Git** và **Python 3.10+**.
+- Cài đặt công cụ định dạng mã nguồn `clang-format` theo hướng dẫn tại [docs/code_style.md](docs/code_style.md).
+
+#### 2. Tải Mã Nguồn & Submodules
+```bash
+git clone https://github.com/78/xiaozhi-esp32.git
+cd xiaozhi-esp32
+```
+
+#### 3. Thiết lập Chip Mục tiêu
+```bash
+# Đối với dòng chip ESP32-S3:
+idf.py set-target esp32s3
+
+# Hoặc đối với ESP32-C3:
+idf.py set-target esp32c3
+```
+
+#### 4. Chọn Bo Mạch & Cấu Hình
+```bash
+idf.py menuconfig
+```
+- Điều hướng tới `Xiaozhi Assistant -> Board Type` và chọn mẫu bo mạch bạn đang sử dụng.
+- Cấu hình phương thức mạng (WiFi / 4G) và ngôn ngữ hiển thị.
+- Để tự tạo cấu hình cho bo mạch riêng của bạn, vui lòng tham khảo chi tiết tại [Hướng dẫn Custom Board](docs/custom-board.md).
+
+#### 5. Biên dịch & Nạp Firmware
+```bash
+# Biên dịch mã nguồn, nạp vào ESP32 và mở màn hình theo dõi log Serial
+idf.py build flash monitor
+```
+
+---
+
+## 📶 Cấu Hình Mạng & Kết Nối Máy Chủ AI
+
+Sau khi nạp firmware thành công, thiết bị cần được cấu hình WiFi để kết nối tới máy chủ AI:
+
+1. **Cấu hình qua Điểm phát sóng (AP Hotspot)**:
+   - Khi khởi động lần đầu, thiết bị sẽ phát ra một mạng WiFi có tên dạng `Xiaozhi-XXXX`.
+   - Kết nối điện thoại/máy tính vào mạng WiFi này, trình duyệt sẽ tự động mở trang cấu hình (hoặc truy cập `192.168.4.1`).
+   - Chọn mạng WiFi gia đình của bạn, nhập mật khẩu và nhấn **Lưu / Connect**.
+2. **Cấu hình qua Bluetooth BLE (BluFi)**:
+   - Mở ứng dụng EspBlufi trên điện thoại để quét và gửi cấu hình mạng cho thiết bị (xem chi tiết tại [docs/blufi.md](docs/blufi.md)).
+3. **Kích hoạt & Đăng nhập Máy chủ AI**:
+   - Màn hình thiết bị sẽ hiển thị mã PIN kích hoạt gồm 6 chữ số.
+   - Truy cập vào bảng điều khiển máy chủ [xiaozhi.me](https://xiaozhi.me) (hoặc máy chủ riêng của bạn), nhập mã PIN để liên kết thiết bị vào tài khoản và bắt đầu trò chuyện!
+
+---
+
+## 🔧 Hướng Dẫn Khắc Phục Toàn Diện Các Lỗi Thường Gặp (Troubleshooting)
+
+Nhằm giúp các bạn xử lý nhanh các trục trặc trong quá trình thực hành, đội ngũ kỹ thuật **CHIPXA** đã tổng hợp chi tiết các lỗi thực tế phổ biến nhất theo từng nhóm vấn đề:
+
+---
+
+### ⚡ Nhóm 1: Lỗi Biên Dịch & Môi Trường (Build & Compilation Errors)
+
+#### 🔥 1.1 Lỗi Crash trình biên dịch khi Build trên máy tính cấu hình cao (CPU Intel Core Gen 13/14: i9-14900K, i7-14700K...)
+> [!WARNING]
+> **Hiện tượng**: Khi chạy `idf.py build`, quá trình biên dịch C++ đang chạy đa luồng nặng (Ninja/GCC) thì bất ngờ bị văng (Crash), báo lỗi `ninja: build stopped: subcommand failed`, lỗi `Internal compiler error: Segmentation fault`, hoặc máy tính bị màn hình xanh (BSOD).
+
+- **Cấu hình máy thực tế kiểm nghiệm gặp lỗi**:
+  - **Processor**: Intel(R) Core(TM) i9-14900K (3.20 GHz)
+  - **Installed RAM**: 64.0 GB
+  - **Graphics card**: NVIDIA GeForce RTX 4060 (8 GB) / Intel(R) UHD Graphics 770
+  - **Storage**: 3.18 TB SSD NVMe (Hệ điều hành Windows 11 64-bit)
+- **Nguyên nhân**: Lỗi này **HOÀN TOÀN KHÔNG PHẢI DO DỰ ÁN QUÁ NẶNG HAY DO LỖI CODE**, mà là do **phiên bản BIOS của bo mạch chủ (Mainboard) từ nhà sản xuất quá cũ**. Các dòng vi xử lý Intel Core thế hệ 13 và 14 (đặc biệt là dòng K như i9-14900K) gặp hiện tượng mất ổn định điện áp/xung nhịp khi gánh tải biên dịch mã nguồn C++ đa luồng nặng với phiên bản BIOS cũ.
+- **Giải pháp xử lý triệt để**:
+  1. Truy cập vào trang chủ của hãng sản xuất bo mạch chủ máy tính của bạn (ASUS, MSI, Gigabyte, ASRock...).
+  2. Tải về **bản cập nhật BIOS mới nhất** (chứa bản vá Intel Microcode 0x129 hoặc mới hơn).
+  3. Tiến hành **Update BIOS** theo hướng dẫn của nhà sản xuất.
+  4. Khởi động lại máy và chạy lại lệnh `idf.py build`. Sau khi update BIOS, việc biên dịch dự án sẽ chạy siêu nhanh, ổn định 100% và không còn bất kỳ lỗi văng nào!
+
+#### 1.2 Lỗi Giới hạn Độ dài Đường dẫn trên Windows (Long Path Limitation)
+- **Hiện tượng**: Báo lỗi `File name too long` hoặc không tìm thấy các file trong thư mục `managed_components`.
+- **Cách khắc phục**: Mở PowerShell dưới quyền Admin và chạy lệnh bật hỗ trợ đường dẫn dài:
+  ```powershell
+  New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+  git config --system core.longpaths true
+  ```
+
+#### 1.3 Lỗi Thiếu Component Quản lý / Lỗi Git Submodules
+- **Hiện tượng**: Báo lỗi thiếu thư viện `esp-sr`, `xiaozhi-fonts` hoặc `lvgl`.
+- **Cách khắc phục**:
+  - Chạy lệnh cập nhật toàn bộ submodule: `git submodule update --init --recursive`
+  - Nếu vẫn lỗi, xóa thư mục `managed_components` và `build`, sau đó chạy: `idf.py reconfigure` để tải lại các component tự động.
+
+---
+
+### 🔌 Nhóm 2: Lỗi Nạp Firmware & Kết Nối Cổng COM (Flashing & Serial Errors)
+
+#### 2.1 Lỗi `Failed to connect to ESP32 / Timed out waiting for packet header`
+- **Nguyên nhân**: ESP32 chưa vào chế độ nạp Bootloader hoặc cáp USB chỉ là cáp sạc.
+- **Cách khắc phục**:
+  - Đổi cáp USB truyền dữ liệu tốt.
+  - Thao tác nút cứng: **Nhấn giữ nút BOOT -> Bấm nhả nút RST/EN -> Thả nút BOOT**, sau đó bấm nạp lại code trên máy tính.
+
+#### 2.2 Lỗi Cổng COM Bị Chiếm Dụng (`Port busy / Permission denied / SerialException`)
+- **Nguyên nhân**: Cổng COM đang bị một phần mềm khác mở (như Serial Monitor của Arduino IDE, Putty, Cura hoặc một cửa sổ VSCode khác).
+- **Cách khắc phục**: Tắt các phần mềm theo dõi Serial khác; rút cáp cắm lại. Trên hệ điều hành Linux/Ubuntu, chạy lệnh cấp quyền: `sudo usermod -a -G dialout $USER`.
+
+#### 2.3 Lỗi Quá trình Nạp Bị Treo Hoặc Báo `MD5 of file does not match`
+- **Nguyên nhân**: Tốc độ nạp (Baudrate) quá cao qua cáp USB dài hoặc chế độ Flash SPI Mode chưa tương thích.
+- **Cách khắc phục**: Hạ tốc độ nạp xuống mức ổn định `460800` hoặc `115200`: `idf.py -b 460800 flash`. Chọn Flash Mode là `DIO` ở tần số `80MHz`.
+
+---
+
+### 🔋 Nhóm 3: Lỗi Phần Cứng, Nguồn & Ngoại Vi (Hardware & Peripherals)
+
+#### 3.1 Lỗi Khởi Động Lại Liên Tục: `Brownout detector was triggered`
+- **Nguyên nhân**: Nguồn cấp bị sụt áp đột ngột dưới mức 2.8V khi ESP32 bật Wi-Fi công suất cao hoặc loa bắt đầu phát âm thanh lớn.
+- **Cách khắc phục**:
+  - Sử dụng củ sạc nguồn đạt chuẩn **5V 2A**.
+  - Hàn thêm **1 tụ điện hóa 470µF - 1000µF (10V/16V)** mắc song song cùng **1 tụ gốm 100nF (0.1µF)** ngay sát chân nguồn `5V/VIN` và `GND` của module ESP32 để gánh dòng tức thời.
+
+#### 3.2 Lỗi ESP32 Không Khởi Động Được Do Trùng Chân Strapping Pins
+- **Nguyên nhân**: Một số chân như `GPIO0`, `GPIO45`, `GPIO46` (trên ESP32-S3) hoặc `GPIO12`, `GPIO15` quy định mức logic khi khởi động. Nếu đấu nút bấm, màn hình hoặc mic kéo mức điện áp sai lúc bật nguồn, chip sẽ bị kẹt trong ROM bootloader.
+- **Cách khắc phục**: Tránh sử dụng các chân Strapping Pin cho các ngoại vi kéo mức điện áp khi khởi động. Tham khảo sơ đồ chân chuẩn trong file `config.h` của từng bo mạch.
+
+#### 3.3 Lỗi Tràn Bộ Nhớ Heap / Văng Ứng Dụng: `Out of Memory / Heap Corruption`
+- **Nguyên nhân**: Giải mã âm thanh OPUS + Buffer màn hình LCD tiêu tốn nhiều RAM, vượt quá bộ nhớ Internal SRAM nếu chưa kích hoạt PSRAM ngoài.
+- **Cách khắc phục**:
+  - Vào `idf.py menuconfig -> Component config -> ESP PSRAM` -> Chọn `Support for external, SPI-connected RAM`.
+  - Chọn đúng chế độ PSRAM: `Octal Mode PSRAM` (với chip N16R8) hoặc `Quad Mode PSRAM`, tốc độ 80MHz.
+  - Bật tùy chọn cấp phát bộ nhớ lớn ưu tiên lên PSRAM (`SPIRAM_USE_MALLOC`).
+
+#### 3.4 Lỗi Loa Bị Rè, Méo Tiếng, Tiếng Kêu Lách Tách Hoặc Mất Âm Thanh
+- **Nguyên nhân**: Dây nối tín hiệu I2S quá dài bị nhiễu xung nhịp cao tần hoặc chân PA Pin chưa được kích hoạt mức logic đúng.
+- **Cách khắc phục**:
+  - Dây nối I2S (BCLK, WS, DOUT, DIN) phải ngắn (< 10cm) và tiếp xúc tốt.
+  - Kiểm tra chân điều khiển công suất loa (`AUDIO_CODEC_PA_PIN`) trong file `config.h`.
+
+#### 3.5 Lỗi Micro Không Thu Được Giọng Nói / AI Không Phản Hồi Khi Nói
+- **Nguyên nhân**: Chân chọn kênh L/R của module Micro chưa được nối đúng mức điện áp.
+- **Cách khắc phục**: Với module **INMP441**, chân **L/R** phải nối xuống **GND** (kênh Trái - Left) hoặc nối lên **3.3V** (kênh Phải - Right) khớp với cấu hình trong mã nguồn. Dùng công cụ [scripts/acoustic_check/](scripts/acoustic_check/readme.md) để kiểm tra tín hiệu sóng âm trực tiếp.
+
+#### 3.6 Lỗi Màn Hình Đen, Hiển Thị Sọc Nhiễu Hoặc Bị Ngược Màu Sắc
+- **Nguyên nhân**: Sai chân SPI, chân Backlight chưa bật hoặc ngược định dạng màu RGB/BGR.
+- **Cách khắc phục**:
+  - Kiểm tra chân cấp nguồn màn hình (VCC 3.3V, GND, chân LED/BLK nối GPIO điều khiển độ sáng).
+  - Bật cờ đảo màu `esp_lcd_panel_invert_color(panel, true);` nếu màu đỏ bị đổi thành màu xanh dương.
+  - Kiểm tra thông số `DISPLAY_OFFSET_X / Y` trong file `config.h` để căn chỉnh lề màn hình.
+
+---
+
+### 🌐 Nhóm 4: Lỗi Mạng & Kết Nối Máy Chủ AI (Network & Server Errors)
+
+#### 4.1 Lỗi Không Tìm Thấy Hoặc Không Kết Nối Được Mạng WiFi
+- **Nguyên nhân**: ESP32 chỉ hỗ trợ băng tần **2.4GHz**, không hỗ trợ băng tần 5GHz.
+- **Cách khắc phục**: Tách riêng tên mạng WiFi 2.4GHz và 5GHz trên Router gia đình (tắt tính năng tự động gộp băng tần Band Steering/Smart Connect).
+
+#### 4.2 Lỗi Mất Kết Nối Máy Chủ WebSocket / Âm Thanh Bị Trễ Tiếng Lớn
+- **Nguyên nhân**: Tín hiệu WiFi yếu, khoảng cách Router quá xa hoặc tường lửa chặn gói tin WebSocket/UDP.
+- **Cách khắc phục**: Đặt thiết bị gần Router WiFi hơn, kiểm tra mạng hoặc chuyển sang giao thức [MQTT + UDP](docs/mqtt-udp.md) để tối ưu hóa độ trễ âm thanh hai chiều.
+
+---
+
+## 📞 Thông Tin Liên Hệ & Hỗ Trợ Kỹ Thuật
+
+**CÔNG TY TNHH CÔNG NGHỆ CHIPXA** cam kết luôn đồng hành, giải đáp thắc mắc kỹ thuật và cung cấp đầy đủ linh kiện, kit phát triển chuẩn cho cộng đồng Maker và kỹ sư tại Việt Nam.
+
+- 🏢 **Đơn vị phát triển & chia sẻ**: **CÔNG TY TNHH CÔNG NGHỆ CHIPXA**
+- ☎️ **Hotline / Zalo Hỗ trợ Kỹ thuật**: **0929 000 082**
+- ✉️ **Email Hỗ trợ Mã Nguồn Mở**: [opensource@chipxa.vn](mailto:opensource@chipxa.vn)
+- 🌐 **Website Mua Linh Kiện & Sản Phẩm Vật Tư Dự Án**: [https://chipxa.vn](https://chipxa.vn)
+- 👥 **Nhóm Facebook Cộng Đồng Phần Cứng Mã Nguồn Mở Việt Nam**:  
+  👉 [https://www.facebook.com/groups/1050735621215972](https://www.facebook.com/groups/1050735621215972)  
+  *(Tham gia nhóm để cùng giao lưu, chia sẻ kinh nghiệm, nhận hỗ trợ kỹ thuật trực tiếp từ đội ngũ CHIPXA và các thành viên cộng đồng!)*
+- 💬 **Kênh Discord Dự Án Quốc Tế**: [Discord XiaoZhi](https://discord.gg/C759fGMBcZ)
+
+---
+
+## 📄 Bản Quyền & Giấy Phép (License)
+
+Dự án này được chia sẻ và phát triển dựa trên nền tảng dự án nguồn mở XiaoZhi AI ban đầu của tác giả XiaGe (虾哥) và cộng đồng mã nguồn mở quốc tế, phát hành dưới giấy phép mã nguồn mở **MIT License**.
+
+Mọi cá nhân, tổ chức đều có quyền tự do sử dụng, nghiên cứu, phát triển tùy biến và ứng dụng vào các sản phẩm thương mại. Chúng tôi khuyến khích các bạn tiếp tục đóng góp cải tiến mã nguồn để cùng xây dựng cộng đồng AI IoT Việt Nam ngày càng lớn mạnh!
